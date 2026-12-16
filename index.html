@@ -506,7 +506,7 @@ for(const b of document.querySelectorAll('.lang button'))b.addEventListener('cli
 
 try{view=localStorage.getItem('pf-view')||view;lang=localStorage.getItem('pf-lang')||lang}catch(e){}
 const h=location.hash.slice(1);
-if(h){if(h.startsWith('en'))lang='en';else if(h.startsWith('ja'))lang='ja';if(h.includes('research'))view='research';else if(h.includes('career'))view='career'}
+if(h){lang=h.startsWith('en')?'en':'ja';view=h.includes('research')?'research':'career'}
 if(!T[lang])lang='ja';if(view!=='research')view='career';
 render();
 }
