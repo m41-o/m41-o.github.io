@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mai Igarashi Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: 採用担当と大学院の先生が数分で読む自己紹介
+   IDEA 計測器のパネル。センサー→A/D→Pi→クラウド→人へ、信号の流れそのものが本人の仕事
+   PICTURE トップ全幅の信号チェーン図。各段に関わった制作物を吊り下げ、途中に改ざん検知の関門
+   COLOUR アルミ #e9eaec 地、黒インク、オレンジ #ff4f00 を指針色に。夜は #141517
+   TYPE Geist 500 + Noto Sans JP
+   LAYOUT 上に名前と切替、下に全幅の図。以下は横帯で区切った2〜3段組、600px以下は1段 */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#0e0f11,#eceef0);--mute:light-dark(#555a62,#a3a8b0);--rule:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--acc-ink:light-dark(#c23a00,#ff7a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Geist,"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] body{line-height:1.6}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em}
+a{color:var(--acc-ink)}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.mute{color:var(--mute)}
+.tag{display:inline-block;font-size:13px;line-height:1;padding:6px 9px;border:1px solid var(--rule);border-radius:999px;margin:0 6px 6px 0;white-space:nowrap;background:var(--panel)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px max(5vw,16px)}
+nav .me{font-weight:700;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:8px 0}
+nav a:hover{color:var(--acc-ink)}
+.lang{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.lang button{font:inherit;font-size:14px;min-height:36px;min-width:44px;padding:4px 12px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.lang button:focus-visible,.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+</style>
+<nav><div class="wrap">
+  <span class="me" data-t="navName">五十嵐 舞</span>
+  <a href="#projects" data-t="navProjects">制作物</a><a href="#research" data-t="navResearch">研究関心</a><a href="#skills" data-t="navSkills">スキル</a><a href="#history" data-t="navHistory">経歴</a><a href="#contact" data-t="navContact">連絡先</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="l-ja" data-l="ja" aria-pressed="true">日本語</button>
+    <button type="button" id="l-en" data-l="en" aria-pressed="false">English</button>
+  </div>
+</div></nav>
+
+<style>
+.hero{padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.name{font-size:clamp(36px,5.5vw,56px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.alt{display:block;font-size:17px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:8px}
+.school{margin:12px 0 18px;color:var(--mute)}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.6;max-width:36em}
+.switch{display:flex;flex-direction:column;gap:8px}
+.switch span{font-size:14px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:46px;border:0;background:transparent;color:var(--ink);cursor:pointer;padding:8px 10px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.chain{margin-top:28px;background:var(--panel);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.chain .fig{position:relative;height:330px;max-width:1180px;margin:0 auto}
+.chain svg{position:absolute;inset:0;width:100%;height:100%}
+.chain svg text{font-family:Geist,"Noto Sans JP",sans-serif;paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.cap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 14px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.top{grid-template-columns:1fr}.chain .fig{height:600px}}
+</style>
+<header class="band hero">
+  <div class="wrap top">
+    <div>
+      <h1 class="name"><span data-t="name">五十嵐 舞</span><span class="alt" data-t="nameAlt">Mai Igarashi</span></h1>
+      <p class="school" data-t="school">東京国際工科専門職大学　工科学部 情報工学科</p>
+      <p class="lead" id="lead"></p>
+    </div>
+    <div class="switch">
+      <span id="swlbl" data-t="swlbl">表示の切り替え</span>
+      <div class="seg" role="group" aria-labelledby="swlbl">
+        <button type="button" id="v-career" data-v="career" aria-pressed="true" data-t="vCareer">企業の方へ</button>
+        <button type="button" id="v-research" data-v="research" aria-pressed="false" data-t="vResearch">大学院の先生方へ</button>
+      </div>
+    </div>
+  </div>
+</header>
+<section class="chain">
+  <div class="fig"><svg id="chain" role="img"></svg></div>
+  <p class="cap" data-t="cap">センサーの値が人に届くまでの流れと、それぞれの段に関わった制作物。オレンジの関門は、届いた情報をそのまま信じないための仕組みです。</p>
+</section>
+
+<div id="flow" style="display:flex;flex-direction:column">
+
+<style>
+.axis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.pillars div{padding:16px 18px 4px 0}
+.pillars div+div{padding-left:18px;border-left:1px solid var(--rule)}
+.pillars b{display:block;font-size:17px;margin-bottom:4px;color:var(--acc-ink)}
+.pillars p{font-size:15px;color:var(--mute)}
+@media(max-width:760px){.axis,.pillars{grid-template-columns:1fr}.pillars div+div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}}
+</style>
+<section class="band" id="about" style="order:1">
+  <div class="wrap axis">
+    <h2 data-t="aboutH">見落とされがちなズレに気づき、技術で埋める</h2>
+    <div>
+      <p data-t="aboutP"></p>
+      <div class="pillars">
+        <div><b data-t="p1h"></b><p data-t="p1"></p></div>
+        <div><b data-t="p2h"></b><p data-t="p2"></p></div>
+        <div><b data-t="p3h"></b><p data-t="p3"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#projects{background:var(--panel);border-block:1px solid var(--rule)}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:24px}
+.proj{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,15em);gap:12px 32px;padding:26px 0;border-top:1px solid var(--rule)}
+.proj:first-child{border-top:2px solid var(--ink)}
+.proj .meta{font-size:14px;color:var(--mute)}
+.proj .meta b{display:block;color:var(--ink);font-size:15px}
+.proj h3{margin-bottom:6px}
+.proj dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.proj dt{color:var(--mute);white-space:nowrap}
+.proj dd{margin:0}
+.proj .gate{color:var(--acc-ink);font-weight:500}
+.code{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;margin-top:6px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+.code:hover{background:var(--ink);color:var(--bg)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border:1px solid var(--rule);border-radius:8px;background:#fff}
+figure img.dia{aspect-ratio:auto;object-fit:contain;padding:6px}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.5}
+.rfig{margin:22px 0 0}
+.rfig img{aspect-ratio:4/3;object-position:center}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr) minmax(0,15em)}.proj .meta{grid-column:1/-1}}
+@media(max-width:600px){.proj{grid-template-columns:1fr}.proj dl{grid-template-columns:1fr}.proj dt{margin-top:6px}}
+</style>
+<section class="band" id="projects" style="order:2">
+  <div class="wrap">
+    <div class="phead"><h2 data-t="projH">制作物</h2><p class="mute" style="margin:0" data-t="projSub"></p></div>
+    <div id="plist"></div>
+  </div>
+</section>
+
+<style>
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 56px;align-items:start}
+.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:0 10px;padding:16px 0;border-top:1px solid var(--rule)}
+.qs li::before{content:"Q" counter(q);font-weight:700;color:var(--acc-ink)}
+.qs b{display:block;margin-bottom:2px}
+.qs p{margin:0;font-size:15px;color:var(--mute)}
+.quote{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin:18px 0;font-size:17px}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="research" style="order:3">
+  <div class="wrap rgrid">
+    <div>
+      <h2 data-t="resH"></h2>
+      <p style="margin-top:14px" data-t="resP1"></p>
+      <p class="quote" data-t="resQ"></p>
+      <p data-t="resP2"></p>
+      <figure class="rfig"><img src="img/inrae-robot.webp" alt="" loading="lazy" id="rimg"><figcaption data-t="resFig"></figcaption></figure>
+    </div>
+    <ol class="qs" id="qs"></ol>
+  </div>
+</section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:0 40px;margin-top:22px}
+.sk{padding:14px 0;border-top:1px solid var(--rule)}
+.sk h3{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;padding:3px 0}
+.bar{height:8px;background:var(--rule);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.row .yr{font-size:13px;color:var(--mute);white-space:nowrap}
+</style>
+<section class="band" id="skills" style="order:4">
+  <div class="wrap">
+    <h2 data-t="skH">スキル</h2>
+    <p class="mute" style="margin-top:8px" data-t="skSub"></p>
+    <div class="sgrid" id="sgrid"></div>
+  </div>
+</section>
+
+<style>
+#history{background:var(--panel);border-block:1px solid var(--rule)}
+.tl{list-style:none;margin:22px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 28px;padding:14px 0;border-top:1px solid var(--rule)}
+.tl .when{font-weight:700}
+.tl .now .when{color:var(--acc-ink)}
+.tl p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:600px){.tl li{grid-template-columns:1fr}}
+</style>
+<section class="band" id="history" style="order:5">
+  <div class="wrap">
+    <h2 data-t="hiH">経歴と活動</h2>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<style>
+#plan{border-top:1px solid var(--rule)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.tl .next .when{color:var(--acc-ink)}
+.reads{list-style:none;margin:14px 0 0;padding:0}
+.reads li{padding:12px 0;border-top:1px solid var(--rule)}
+.reads b{display:block}
+.reads span{font-size:15px;color:var(--mute)}
+.proj.mini{padding:16px 0}
+.proj.mini h3{font-size:17px}
+.other{margin:28px 0 4px;font-size:15px;color:var(--mute);font-weight:500}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="plan" style="order:6" hidden>
+  <div class="wrap pgrid">
+    <div>
+      <h2 data-t="planH"></h2>
+      <p class="mute" style="margin-top:8px" data-t="planSub"></p>
+      <ol class="tl" id="pl"></ol>
+    </div>
+    <div>
+      <h3 data-t="readH"></h3>
+      <ul class="reads" id="reads"></ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<style>
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+footer h2{color:var(--bg)}
+footer dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0}
+footer dt{opacity:.7}
+footer dd{margin:0;overflow-wrap:anywhere}
+footer a{color:var(--bg)}
+@media(max-width:600px){footer .wrap{grid-template-columns:1fr}}
+@media print{nav,.switch{display:none}body{background:#fff;color:#000}.band{padding-block:20px}.proj,.qs li,.tl li{break-inside:avoid}}
+</style>
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-t="ctH">お話しできるとうれしいです</h2>
+      <p style="margin-top:12px;opacity:.8" data-t="ctP"></p>
+    </div>
+    <dl>
+      <dt data-t="ctMail">メール</dt><dd><a href="mailto:mai.igarashi221@gmail.com">mai.igarashi221@gmail.com</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/m41-o">github.com/m41-o</a></dd>
+      <dt data-t="ctAff">所属</dt><dd data-t="ctAffV">東京国際工科専門職大学 工科学部 情報工学科</dd>
+    </dl>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const T={
+ja:{navName:'五十嵐 舞',navProjects:'制作物',navResearch:'研究関心',navSkills:'スキル',navHistory:'経歴',navContact:'連絡先',
+ name:'五十嵐 舞',nameAlt:'Mai Igarashi',school:'東京国際工科専門職大学　工科学部 情報工学科',swlbl:'表示の切り替え',vCareer:'企業の方へ',vResearch:'大学院の先生方へ',
+ cap:'センサーの値が人に届くまでの流れと、それぞれの段に関わった制作物。オレンジの関門は、届いた情報をそのまま信じないための仕組みです。',
+ leadCareer:'センサーからクラウドまで、ハードウェアとソフトウェアをつなぐ IoT システムをつくってきました。長期インターンでは社内 Bot を設計からリリースまで主導し、フランスの研究所では工場制御システムのセキュリティ教材を一から作り直しました。',
+ leadResearch:'IoT 機器や工場の制御システムが「届いた情報をそのまま信じてしまう」弱点に関心があります。フランスの研究所 LIMOS では、通信プロトコル Modbus への攻撃 8 種と、改ざん検知・証明書認証による防御を実装しました。2028年3月に学部を卒業する予定で、その後は大学院でこの問いを研究として深めたいと考えています。',
+ projSubR:'研究関心につながる順に並べています。研究との関わりが薄いものは要点だけ載せています。',otherH:'そのほかの制作物',
+ planH:'これからの計画',planSub:'卒業研究から修士課程までの予定です。',readH:'テーマ提案に向けて読んでいる研究',
+ ctPR:'研究の詳しい内容や英語の発表資料、コードは、ご連絡いただければお送りします。研究室についてご相談させていただけるとうれしいです。',
+ aboutH:'見落とされがちなズレに気づき、技術で埋める',
+ aboutP:'現場で見過ごされている小さな情報のズレや抜け漏れに人より早く気づき、ハードウェアとソフトウェアの両方を使ってそれを埋める。飲食店のアルバイトからフランスの研究所まで、場所が変わっても同じ姿勢で取り組んできました。',
+ p1h:'気づく',p1:'忙しさや慣れで見過ごされる細部、現実と仕組みの食い違いに目を向ける',
+ p2h:'埋める',p2:'センサー、マイコン、クラウドを組み合わせ、仮説を立てて検証しながら形にする',
+ p3h:'共有する',p3:'一人で抱え込まず、着手前に意図を確かめ、できないことは根拠を添えて伝える',
+ projH:'制作物',projSub:'個人開発、インターン、海外実習、講義でつくったもの（写真は本人撮影・本人の画面）',dtGap:'気づいたズレ',code:'GitHub でコードを見る',dtDid:'やったこと',dtLearn:'学び',
+ resH:'研究関心：機器は届いた情報を信じすぎる',
+ resP1:'フランスの研究所 LIMOS で工場の制御システムを、農業研究所 INRAE の見学で農業ロボットの GPS 偽装攻撃の研究を知りました。二つに共通していたのは、現場の機器が「届いた情報をそのまま信じてしまう」という弱点です。',
+ resQ:'機器がネットワークにつながるほど、この見落とされやすいズレが大きな事故につながりうる。',
+ resP2:'IoT 機器や制御システムのセキュリティを、センサーや通信の特性まで含めたハードウェアとソフトウェアの両面から研究したいと考えています。',
+ resFig:'INRAE で見学した農業ロボット（2026年10月）。GPS の位置情報が偽装されると、機体は誤った場所を正しいと信じて動いてしまう。',
+ skH:'スキル',skSub:'棒は使用期間と使った深さをもとにした自己評価です。',hiH:'経歴と活動',
+ ctH:'お話しできるとうれしいです',ctP:'制作物のコードや発表資料は、お声がけいただければお見せします。',ctMail:'メール',ctAff:'所属',ctAffV:'東京国際工科専門職大学 工科学部 情報工学科',
+ gate:'改ざん検知・認証',chainAria:'センサー、Arduino、Raspberry Pi、クラウド、人への通知という流れの図。途中に改ざん検知と認証の関門があり、各段の下に関連する制作物が並ぶ'},
+en:{navName:'Mai Igarashi',navProjects:'Projects',navResearch:'Research',navSkills:'Skills',navHistory:'Timeline',navContact:'Contact',
+ name:'Mai Igarashi',nameAlt:'五十嵐 舞',school:'International Professional University of Technology in Tokyo, Faculty of Technology, Department of Information Technology',swlbl:'Show this page for',vCareer:'Employers',vResearch:'Graduate schools',
+ cap:'How a sensor reading travels until it reaches a person, and the projects I worked on at each stage. The orange gate stands for checks that keep a system from trusting whatever it receives.',
+ leadCareer:'I build IoT systems that connect hardware and software, from sensors to the cloud. In a long-term internship I led an internal Slack bot from design to release, and at a French research lab I rebuilt a security training tool for factory control systems from scratch.',
+ leadResearch:'I am interested in a weakness shared by IoT devices and industrial control systems: they trust whatever data they receive. At the LIMOS lab in France I implemented eight attacks on the Modbus protocol along with tamper detection and certificate-based authentication. I expect to graduate in March 2028 and hope to pursue this question in a master’s programme afterwards.',
+ projSubR:'Ordered by how closely each relates to my research interest. Projects less related to research are shown in brief.',otherH:'Other projects',
+ planH:'Next steps',planSub:'My plan from the undergraduate thesis to a master’s programme.',readH:'Research I am reading for my thesis proposal',
+ ctPR:'I am happy to send details of my work, English presentation slides and source code. I would welcome the chance to talk about your lab.',
+ aboutH:'Noticing the gaps others miss, and closing them with technology',
+ aboutP:'I try to be the first to notice small mismatches and missing information that get overlooked, and to close them using both hardware and software. Whether at a restaurant job or a research lab in France, I have worked the same way.',
+ p1h:'Notice',p1:'Pay attention to details lost to busyness or habit, and to places where a system does not match reality',
+ p2h:'Close the gap',p2:'Combine sensors, microcontrollers and the cloud, testing hypotheses until it works',
+ p3h:'Share',p3:'Avoid working alone: confirm intent before starting, and explain clearly with evidence when something cannot be done',
+ projH:'Projects',projSub:'Personal projects, internship work, research abroad and coursework (photos and screenshots are my own)',dtGap:'The gap',code:'View code on GitHub',dtDid:'What I did',dtLearn:'What I learned',
+ resH:'Research interest: devices trust their inputs too much',
+ resP1:'At the LIMOS lab in France I worked on factory control systems, and on a visit to the INRAE agricultural institute I learned about research on GPS spoofing against farm robots. Both share one weakness: field devices accept the data they receive without question.',
+ resQ:'The more field devices connect to networks, the more this easily overlooked gap can lead to serious accidents.',
+ resP2:'I want to study the security of IoT devices and control systems from both the hardware and software side, including the characteristics of sensors and communication.',
+ resFig:'A farm robot I saw at INRAE (October 2026). If its GPS position is spoofed, it will act on the wrong location as if it were true.',
+ skH:'Skills',skSub:'Bars are a self-assessment based on how long and how deeply I have used each tool.',hiH:'Timeline',
+ ctH:'I would be glad to talk',ctP:'I am happy to share source code and presentation slides on request.',ctMail:'Email',ctAff:'School',ctAffV:'International Professional University of Technology in Tokyo, Faculty of Technology, Department of Information Technology',
+ gate:'Tamper detection & auth',chainAria:'Diagram of the flow from sensor to Arduino, Raspberry Pi, cloud and a notification to a person, with a tamper detection and authentication gate in the middle and related projects under each stage'}
+};
+
+const projects=[
+  {id:'virtua',name:{ja:'VirtuaPlant Web',en:'VirtuaPlant Web'},sub:{ja:'工場制御システムのセキュリティ教材',en:'Security training tool for factory control systems'},
+   when:{ja:'2026年9〜10月',en:'Sep–Oct 2026'},where:{ja:'フランス LIMOS（海外実習）',en:'LIMOS, France (overseas internship)'},team:{ja:'個人開発、Maxime Puys 准教授の指導',en:'Solo, supervised by Assoc. Prof. Maxime Puys'},
+   gap:{ja:'元の教材は端末ごとのインストールが必要なうえ、本物の工場では書き換えられないはずのセンサー値まで外から書き換えられた。',en:'The original tool had to be installed on every machine, and it let users overwrite sensor values from outside, which real factories would not allow.'},
+   did:{ja:'ボトル充填ラインのシミュレーションをブラウザで動く形にゼロから再構築。センサーを読み取り専用にし、攻撃シナリオ 8 種と、書き込み頻度による改ざん検知・証明書による認証つき通信を実装。',en:'Rebuilt the bottle-filling line simulation from scratch to run in the browser. Made sensors read-only, and implemented eight attack scenarios plus tamper detection based on write frequency and certificate-authenticated communication.'},
+   learn:{ja:'土台は 2 日で動いたが、「自分の言葉で説明できるまで理解する」よう言われ、手を止めてコードを読み込んだ。最終発表は英語。研究室の授業で使われる予定で、コードは GitHub で公開されている。',en:'The core worked within two days, but my supervisor asked me to understand it well enough to explain in my own words, so I stopped and read the code closely. Final presentation given in English. The tool will be used in the lab’s classes, and the code is public on GitHub.'},
+   tech:['JavaScript','Modbus',{ja:'証明書認証',en:'Certificate auth'},{ja:'改ざん検知',en:'Tamper detection'}],
+   link:'https://github.com/drakes00/virtuaplant-web',
+   img:[{src:'img/vp-before.webp',cap:{ja:'作り直す前の教材（インストールが必要なデスクトップアプリ）',en:'The original tool, a desktop app that had to be installed'}},
+        {src:'img/vp-after.webp',cap:{ja:'作り直した VirtuaPlant Web。ブラウザで動き、機器の状態を一覧できる',en:'The rebuilt VirtuaPlant Web, running in the browser with every device state at a glance'}},
+        {src:'img/vp-board.webp',cap:{ja:'設計の打ち合わせ。センサーは読み取り専用（RO）、操作対象は読み書き可（RW）と整理した',en:'Design discussion: sensors as read-only (RO), actuators as read-write (RW)'}}]},
+  {id:'alarm',name:{ja:'ResistWake（二度寝防止システム）',en:'ResistWake (anti-oversleep alarm)'},sub:{ja:'電源を抜いても逃げられない IoT 目覚まし',en:'An IoT alarm you cannot escape, even by pulling the plug'},
+   when:{ja:'2026年',en:'2026'},where:{ja:'大学の講義（個人課題）',en:'University course (individual project)'},team:{ja:'個人開発（企画・設計・実装・検証）',en:'Solo: planning, design, build and testing'},
+   gap:{ja:'ふつうの目覚ましは端末の中で完結していて、止めるかどうかは寝ぼけた本人しだい。電源を切れば終わりで、本当に起きたかも確かめていない。',en:'Ordinary alarms run entirely inside one device: a half-asleep user decides whether to stop them, pulling the power ends everything, and nothing checks that you actually got up.'},
+   did:{ja:'ベッドの前に並べた 2 枚の感圧センサー（FSR406）を Arduino で A/D 変換し、Raspberry Pi（Python）から Firebase Realtime Database へリアルタイムに同期する 3 層構成で開発。マットの上に 2 秒立ち続けると起床と判定して止まり、10 分起きなければ Cloud Functions が家族の LINE に通知し、家族が LINE で「解除」と送るまで鳴り続ける。Raspberry Pi は 5 秒ごとに生存信号（ハートビート）を送り、途絶えればクラウドが電源を抜かれたと判断して通知する。Wi-Fi の瞬断に備えたローカルバッファ、足の位置直しによる一瞬の圧力抜けを無視する平滑化、systemd による自動再起動も入れ、正常起床・放置・電源遮断・誤判定の 4 つのシナリオを実機で確かめた。',
+        en:'A three-layer system: two pressure sensors (FSR406) in front of the bed are digitised by an Arduino and synced in real time from a Raspberry Pi (Python) to Firebase Realtime Database. Standing on the mat for 2 seconds counts as waking up. If I am not up within 10 minutes, Cloud Functions notifies my family on LINE, and the buzzer keeps going until they send “stop”. The Pi sends a heartbeat every 5 seconds; if it stops, the cloud assumes the power was pulled and sends an alert. I added a local buffer for Wi-Fi drops, smoothing that ignores brief pressure dips, and automatic restart with systemd, and tested four scenarios on real hardware: normal wake-up, ignoring the alarm, cutting the power and false readings.'},
+   learn:{ja:'当初は Azure Functions を考えていたが、状態の同期と、通信が切れたときの書き込みの保管・再同期が標準でそろっている Firebase に切り替えた。「本人の操作だけで完結させない」「エッジが止められてもクラウドが気づく」という設計は、いま関心を持っているセキュリティの考え方の出発点になった。',
+          en:'I first planned to use Azure Functions, but switched to Firebase because state sync and offline buffering with automatic resync come built in. Designing so that the user alone cannot defeat the system, and so the cloud notices if the edge is shut down, became the starting point for my interest in security.'},
+   tech:['Arduino Uno','Raspberry Pi 4','FSR406','Python','Firebase RTDB','Cloud Functions','LINE Messaging API','systemd'],
+   img:[{src:'img/rw-hardware.webp',cap:{ja:'実機。感圧センサー 2 枚、Arduino（Grove キット）、Raspberry Pi、LINE で解除を送るスマホ',en:'The hardware: two pressure pads, Arduino (Grove kit), Raspberry Pi, and a phone sending “stop” on LINE'}},
+        {src:'img/rw-arch.webp',dia:true,cap:{ja:'構成図。エッジ、Firebase、家族の LINE の 3 つをつなぐ',en:'Architecture linking the edge device, Firebase and the family’s LINE'}},
+        {src:'img/rw-seq.webp',dia:true,cap:{ja:'正常に起きた場合と、起きない・電源を抜かれた場合の流れ（図中の「5秒」は設計時の値で、実機では 2 秒にした）',en:'Sequence for a normal wake-up, and for not waking or a power cut (the diagram shows the 5-second design value; the final build uses 2 seconds)'}}]},
+  {id:'monitor',name:{ja:'IoT 環境モニタリングシステム',en:'IoT environment monitoring system'},sub:{ja:'室内の環境を測って、保存・表示・通知まで',en:'Measuring a room’s environment, then storing, showing and alerting'},
+   when:{ja:'2026年5〜7月',en:'May–Jul 2026'},where:{ja:'大学の講義（IoT デバイスプログラミング 3）',en:'University course (IoT Device Programming 3)'},team:{ja:'6 人チーム。発表スライドの約 8 割と GitHub 管理（共同）を担当し、コードとテストの一部にも参加',en:'Team of six. I made about 80% of the slides, co-managed GitHub and contributed to some code and tests'},
+   gap:null,
+   did:{ja:'温湿度（DHT22）、CO2（MH-Z19C）、明るさのセンサー値を Raspberry Pi から JSON で TCP 送信し、PC 側で受信して CSV に保存。スマホのブラウザから見られる Flask のデータビューア、CO2 濃度に応じた Slack 通知、温度変化の原因（日差し・人の入室・エアコン）の推定、環境改善のアドバイスを返す AI チャットまでをチームで開発し、単体テストと E2E テストも整えた。自分は発表スライドの作成と GitHub の管理（共同）を中心に担当し、コードとテストの一部にも関わった。',en:'A Raspberry Pi sends temperature and humidity (DHT22), CO2 (MH-Z19C) and light readings as JSON over TCP; a PC receives and stores them as CSV. The team built a Flask data viewer readable from a phone, Slack alerts based on CO2 levels, rules that guess why the temperature changed (sunlight, people entering, air conditioning) and an AI chat that suggests how to improve the room, with unit and end-to-end tests. My main part was the presentation slides and co-managing the GitHub repository, and I also contributed to parts of the code and tests.'},
+   learn:null,
+   tech:['Raspberry Pi','Python',{ja:'TCP ソケット',en:'TCP sockets'},'Flask','Slack Webhook','GitHub'],
+   img:[{src:'img/monitor.webp',cap:{ja:'集めたデータを見る CSV データビューア',en:'The CSV data viewer for collected readings'}}]},
+  {id:'slack',name:{ja:'打刻漏れ通知 Slackbot',en:'Missed clock-in Slack bot'},sub:{ja:'長期インターンの社内ツール',en:'Internal tool at a long-term internship'},
+   when:{ja:'リリース済み',en:'Released'},where:{ja:'長期インターン（2026年3月〜11月）',en:'Long-term internship (Mar–Nov 2026)'},team:{ja:'設計からリリースまで主導',en:'Led from design to release'},
+   gap:{ja:'打刻漏れの申告と修正が、地味な手間として社内で見過ごされていた。',en:'Reporting and fixing missed clock-ins was a tedious chore the company had come to overlook.'},
+   did:{ja:'Node.js で勤怠システム（ジョブカン）の API と Slack をつなぎ、AWS EC2 上で定時実行して打刻漏れを通知する仕組みを 1 か月で構築。通知の文面が利用者の負担にならないよう言葉選びも設計した。',en:'Built it in one month with Node.js: it connects the attendance system (Jobcan) API to Slack and runs on a schedule on AWS EC2 to flag missed clock-ins. I also wrote the messages carefully so they would not feel like a burden.'},
+   learn:{ja:'初めての AWS と外部ベンダーとの調整に苦戦。成果がない日でも進捗を報告し、分からない点は早めに相談するやり方に変えた。このほか、人事システム（SmartHR）の API から誕生日の社員を調べて Slack で祝う Bot も担当した。',en:'AWS and coordinating with an outside vendor were new to me. I changed how I work: reporting progress even on days with nothing to show, and asking for help early. I also worked on a bot that found colleagues’ birthdays through the SmartHR API and celebrated them on Slack.'},
+   tech:['Node.js','AWS EC2',{ja:'ジョブカン API',en:'Jobcan API'},'SmartHR API','Slack',{ja:'AI エージェント',en:'AI agents'}]},
+  {id:'farm',name:{ja:'農地マッチング Web アプリ',en:'Farmland matching web app'},sub:{ja:'新規就農者向け「Agri-Starter Kit」構想の第一歩',en:'First step of “Agri-Starter Kit”, a concept for new farmers'},
+   when:{ja:'プロトタイプ完成',en:'Prototype complete'},where:{ja:'大学の実習',en:'University practicum'},team:{ja:'個人開発',en:'Solo'},
+   gap:{ja:'農業を始めたい若者はいるのに、土地・資金・技術・情報の壁が高い。中でも土地が決まらなければ作物も資材も決まらないのに、既存の農地バンクは使いにくい。',en:'Young people want to start farming, but land, money, skills and information stand in the way. Land comes first, since crops and materials depend on it, yet existing farmland banks are hard to use.'},
+   did:{ja:'土壌診断・栽培マニュアル・IoT センサー・コミュニティまでを一つにまとめる構想を立て、その入口として、農地を手放したい人と使いたい人をつなぐマッチングアプリを試作。全国の農地地図、条件での絞り込み、農地登録、お気に入りなどを、Linux 環境で Next.js と MySQL を使い DB 設計を含めて 1 か月で一人で構築した。',en:'I planned a kit bundling soil checks, growing guides, IoT sensors and a community, and as its entry point prototyped an app that connects people giving up farmland with people who want to use it. Alone in one month, with Next.js and MySQL on Linux, I built a nationwide farmland map, condition filters, land registration and favourites, including the database design.'},
+   learn:{ja:'企画に寄った発表で技術面の指摘を受けきれず、進捗の共有も足りなかった。農地法への対応や自治体との連携という実用化の壁も見えた。現在は仕様を大きく見直し、バックエンドの作り直しに向けて勉強中。',en:'My presentation leaned toward the concept, so I got little technical feedback, and I did not share progress enough. I also saw the barriers to real use: farmland law and working with local governments. I have since rethought the design substantially and am studying to rebuild the backend.'},
+   img:[{src:'img/farm-proto.webp',cap:{ja:'試作版のトップ画面（現在は仕様を見直し中。背景の風景は生成 AI で作った画像）',en:'Home screen of the prototype (the design has since changed; the background landscape is AI-generated)'}}],
+   tech:['Next.js','MySQL','Linux',{ja:'AI エージェント',en:'AI agents'}]},
+  {id:'team',name:{ja:'ソフトウェアシステム開発実習',en:'Software systems development course'},sub:{ja:'6 人チームでの要件定義からテストまで',en:'Requirements through testing in a team of six'},
+   when:{ja:'大学の講義',en:'University course'},where:{ja:'',en:''},team:{ja:'設計・UI 仕様書・テストを担当',en:'Design, UI specification and testing'},
+   gap:{ja:'計画が甘いまま進み、最初の成果物は形にはなったが納得できる質ではなかった。',en:'The team started without a solid plan, and our first deliverable worked but fell short of the quality we wanted.'},
+   did:{ja:'リーダーではなかったが、止まりがちなメンバーに声をかけて進捗を確かめ、機能を詰める議論では自分の主張より全員の発言を聞くことに徹した。',en:'Though not the leader, I checked in with members who were stuck, and in feature discussions I focused on hearing everyone out rather than pushing my own view.'},
+   learn:{ja:'考え方の違いが表に出る場面もあった。前提のズレは後の工程ほど直すのが大変なので早めにすり合わせること、人の注意力に頼らず手順やルールを明文化して仕組みでミスを防ぐことを学び、チームの振り返り発表にまとめた。',en:'Differences in thinking sometimes came to the surface. I learned that mismatched assumptions cost more to fix the later they are found, so we should align early, and that written procedures prevent mistakes better than relying on individual care. We summed this up in our team’s final presentation.'},
+   tech:[{ja:'設計',en:'Design'},{ja:'UI 仕様書',en:'UI spec'},{ja:'テスト',en:'Testing'}]}
+];
+
+const questions=[
+  {h:{ja:'改ざんされた値を、現場の機器側でどう見抜くか',en:'How can field devices detect tampered values?'},
+   p:{ja:'認証も暗号化もない Modbus 上で、命令の書き込み頻度から改ざんを検知する仕組みを実装しました。検知の精度と誤検知の兼ね合いを深めたい。',en:'On Modbus, which has no authentication or encryption, I implemented detection based on command write frequency. I want to explore the trade-off between detection accuracy and false alarms.'}},
+  {h:{ja:'無線の層で起きるなりすましをどう扱うか',en:'How should we handle spoofing at the wireless layer?'},
+   p:{ja:'GPS（RTK 補正）の偽装のように、通信路そのものが騙される攻撃。セキュリティ・キャンプの無線通信クラスに応募し、電波のレベルから学び始めています。',en:'Attacks such as GPS (RTK correction) spoofing deceive the channel itself. I applied to the wireless class of Security Camp and have started learning from the radio level up.'}},
+  {h:{ja:'攻撃と防御を、手を動かして学べる教材にする',en:'Making attack and defence something students can learn hands-on'},
+   p:{ja:'VirtuaPlant Web はインストール不要で攻撃 8 種と防御を体験できます。研究室の授業で使われる予定で、学ぶ側の視点も大切にしたい。',en:'VirtuaPlant Web lets students try eight attacks and their defences with no installation. It will be used in the lab’s classes, and I want to keep the learner’s view in mind.'}}
+];
+
+const skills=[
+  {g:{ja:'言語',en:'Languages'},items:[['C',70,{ja:'2 年',en:'2 yrs'}],['Python',62,{ja:'1 年',en:'1 yr'}],['JavaScript / Node.js',50,{ja:'インターン・実習',en:'internship'}],['HTML / CSS',45,''],['TypeScript',30,'']]},
+  {g:{ja:'ハードウェア・OS',en:'Hardware & OS'},items:[['Raspberry Pi',70,{ja:'大学1年〜',en:'since yr 1'}],['Arduino',70,{ja:'大学1年〜',en:'since yr 1'}],['Linux',65,{ja:'大学1年〜',en:'since yr 1'}]]},
+  {g:{ja:'Web・データ・クラウド',en:'Web, data & cloud'},items:[['MySQL',60,{ja:'大学1年〜',en:'since yr 1'}],['Next.js',35,''],['Flask',35,{ja:'講義',en:'coursework'}],['AWS',40,{ja:'インターン',en:'internship'}],['Firebase',45,{ja:'個人開発',en:'personal'}]]},
+  {g:{ja:'通信・セキュリティ',en:'Protocols & security'},items:[['Modbus',45,{ja:'2026年9月〜',en:'since Sep 2026'}],[{ja:'改ざん検知・証明書認証',en:'Tamper detection & certs'},40,{ja:'2026年9月〜',en:'since Sep 2026'}],[{ja:'外部 API 連携',en:'External APIs'},45,'']]}
+];
+
+const history=[
+  {w:{ja:'大学 1〜2 年',en:'Years 1–2'},t:{ja:'IoT の基礎を学ぶ',en:'Learned IoT fundamentals'},d:{ja:'Raspberry Pi、Arduino、Linux、MySQL を授業と個人開発で使い始める。',en:'Started using Raspberry Pi, Arduino, Linux and MySQL in classes and personal projects.'}},
+  {w:{ja:'大学の講義',en:'Coursework'},t:{ja:'ソフトウェアシステム開発実習',en:'Software systems development course'},d:{ja:'6 人チームで要件定義からテストまでを経験。',en:'Took a project from requirements to testing in a team of six.'}},
+  {w:{ja:'大学の実習',en:'Practicum'},t:{ja:'農地マッチング Web アプリ',en:'Farmland matching web app'},d:{ja:'Next.js と MySQL で 1 か月で一人で試作。',en:'Built a prototype alone in one month with Next.js and MySQL.'}},
+  {w:{ja:'2026年3月〜11月',en:'Mar–Nov 2026'},t:{ja:'長期インターン：打刻漏れ通知 Slackbot をリリース',en:'Internship: released the missed clock-in Slack bot'},d:{ja:'設計からリリースまで主導。誕生日通知 Bot も担当した。',en:'Led it from design to release; also worked on a birthday notification bot.'}},
+  {w:{ja:'2026年5月〜7月',en:'May–Jul 2026'},t:{ja:'IoT 環境モニタリングシステム',en:'IoT environment monitoring system'},d:{ja:'6 人チームで Raspberry Pi のセンサーデータを収集・表示・通知するシステムを開発（自分は発表資料と GitHub 管理が中心で、コードとテストの一部にも参加）。',en:'A team of six built a system to collect, display and alert on Raspberry Pi sensor data (mainly slides and GitHub management, plus some code and tests).'}},
+  {w:{ja:'2026年9月〜10月',en:'Sep–Oct 2026'},t:{ja:'フランス LIMOS で海外実習',en:'Internship at LIMOS, France'},d:{ja:'臨地実務海外実習Ⅱ（東京グローバル・パスポート奨学金）。約 6 週間、英語環境で VirtuaPlant Web を開発。INRAE を見学。',en:'About six weeks in an English-speaking lab, funded by the Tokyo Global Passport scholarship. Developed VirtuaPlant Web and visited INRAE.'}},
+  {w:{ja:'2026年11月',en:'Nov 2026'},t:{ja:'セキュリティ・キャンプ 2027 コネクトに応募',en:'Applied to Security Camp 2027 Connect'},d:{ja:'無線通信クラスにエントリー。結果は 12 月 23 日に発表。',en:'Applied to the wireless communication class. Results announced on 23 December.'},now:true}
+];
+
+const REL=new Set(['virtua','alarm','monitor']);
+
+const plan=[
+  {w:{ja:'2027年1月',en:'Jan 2027'},t:{ja:'卒業研究のテーマ提案',en:'Undergraduate thesis proposal'},d:{ja:'IoT 機器や制御システムの通信から攻撃を見つける異常検知をテーマに、研究室へ提案する予定。',en:'I plan to propose anomaly detection that finds attacks in the traffic of IoT devices and control systems.'}},
+  {w:{ja:'2027年4月〜',en:'From Apr 2027'},t:{ja:'計算機科学の基礎を補う',en:'Strengthening CS foundations'},d:{ja:'学部で扱わないアルゴリズムとデータ構造・計算理論・OS を、放送大学の科目履修で学ぶ予定。',en:'I plan to take algorithms and data structures, theory of computation and operating systems at the Open University of Japan, as my degree does not cover them.'}},
+  {w:{ja:'2027年9〜12月',en:'Sep–Dec 2027'},t:{ja:'海外の研究機関での卒業研究（計画中）',en:'Thesis research abroad (planned)'},d:{ja:'卒業研究の一部を海外の研究機関で進めたいと考え、受け入れ先を探しています。',en:'I hope to carry out part of my thesis at a research institute abroad and am looking for a host.'}},
+  {w:{ja:'2028年3月',en:'Mar 2028'},t:{ja:'学部卒業予定',en:'Expected graduation'},d:{ja:'東京国際工科専門職大学 工科学部 情報工学科',en:'International Professional University of Technology in Tokyo, Department of Information Technology'}},
+  {w:{ja:'2028年9月',en:'Sep 2028'},t:{ja:'修士課程への進学を希望',en:'Master’s programme (intended start)'},d:{ja:'IoT・制御システムのセキュリティを研究できる課程を志望しています。',en:'I intend to apply to programmes where I can study the security of IoT and control systems.'},next:true}
+];
+
+const reads=[
+  {n:'Mirai (USENIX Security 2017)',d:{ja:'IoT 機器を大量に乗っ取ったボットネットの実態分析',en:'A measurement study of the botnet that hijacked IoT devices at scale'}},
+  {n:'IoTPOT (WOOT 2015)',d:{ja:'IoT 機器を狙う攻撃を観測するハニーポット',en:'A honeypot for observing attacks on IoT devices'}},
+  {n:'DÏoT (ICDCS 2019)',d:{ja:'連合学習で乗っ取られた IoT 機器を見つける',en:'Federated learning to detect compromised IoT devices'}},
+  {n:'Hoedur (USENIX Security 2023)',d:{ja:'組込み機器のファームウェアを対象にしたファジング',en:'Fuzzing for embedded firmware'}}
+];
+
+const nodes=[
+  {t:{ja:'センサー',en:'Sensor'},s:{ja:'感圧・温湿度・CO2',en:'Pressure, climate, CO2'},p:[{ja:'ResistWake',en:'ResistWake'},{ja:'環境モニタ',en:'Env. monitor'}]},
+  {t:{ja:'Arduino',en:'Arduino'},s:{ja:'A/D 変換',en:'A/D conversion'},p:[{ja:'ResistWake',en:'ResistWake'}]},
+  {t:{ja:'Raspberry Pi',en:'Raspberry Pi'},s:{ja:'Python で制御',en:'Python'},p:[{ja:'ResistWake',en:'ResistWake'},{ja:'環境モニタ',en:'Env. monitor'}]},
+  {t:{ja:'クラウド',en:'Cloud'},s:{ja:'Firebase / AWS',en:'Firebase / AWS'},p:[{ja:'ResistWake',en:'ResistWake'},{ja:'Slackbot',en:'Slack bot'}]},
+  {t:{ja:'人に届ける',en:'To people'},s:{ja:'LINE / Slack / Web',en:'LINE / Slack / Web'},p:[{ja:'Slackbot',en:'Slack bot'},{ja:'VirtuaPlant Web',en:'VirtuaPlant Web'}]}
+];
+
+let lang='ja',view='career';
+const L=v=>typeof v==='string'?v:(v?.[lang]??'');
+
+const render=()=>{
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t[el.dataset.t]??'';
+  document.getElementById('rimg').alt=t.resFig;
+  const R=view==='research';
+  document.getElementById('lead').textContent=R?t.leadResearch:t.leadCareer;
+  if(R){document.querySelector('[data-t=projSub]').textContent=t.projSubR;document.querySelector('[data-t=ctP]').textContent=t.ctPR}
+  document.getElementById('plan').hidden=true; /* 計画欄は内容を確認するまで非表示 */
+  document.getElementById('pl').innerHTML=plan.map(h=>`
+    <li class="${h.next?'next':''}"><span class="when">${esc(L(h.w))}</span><div><b>${esc(L(h.t))}</b><p>${esc(L(h.d))}</p></div></li>`).join('');
+  document.getElementById('reads').innerHTML=reads.map(r=>`<li><b>${esc(r.n)}</b><span>${esc(L(r.d))}</span></li>`).join('');
+  document.getElementById('chain').setAttribute('aria-label',t.chainAria);
+  let shownOther=false;
+  document.getElementById('plist').innerHTML=projects.map(p=>R&&!REL.has(p.id)?`
+    ${shownOther?'':(shownOther=true,`<h3 class="other">${esc(t.otherH)}</h3>`)}
+    <article class="proj mini" id="p-${p.id}">
+      <div class="meta"><b>${esc(L(p.when))}</b>${esc(L(p.team))}</div>
+      <div><h3>${esc(L(p.name))}</h3><p class="mute" style="margin:0">${esc(L(p.sub))}</p></div>
+      <div>${p.tech.map(x=>`<span class="tag">${esc(L(x))}</span>`).join('')}</div>
+    </article>`:`
+    <article class="proj" id="p-${p.id}">
+      <div class="meta"><b>${esc(L(p.when))}</b>${esc(L(p.where))}${L(p.where)?'<br>':''}${esc(L(p.team))}</div>
+      <div>
+        <h3>${esc(L(p.name))}</h3>
+        <p class="mute" style="margin-bottom:12px">${esc(L(p.sub))}</p>
+        <dl>
+          ${p.gap?`<dt class="gate">${esc(t.dtGap)}</dt><dd>${esc(L(p.gap))}</dd>`:''}
+          <dt>${esc(t.dtDid)}</dt><dd>${esc(L(p.did))}</dd>
+          ${p.learn?`<dt>${esc(t.dtLearn)}</dt><dd>${esc(L(p.learn))}</dd>`:''}
+        </dl>
+        ${p.img?`<div class="shots">${p.img.map(m=>`<figure><img src="${m.src}"${m.dia?' class="dia"':''} alt="${esc(L(m.cap))}" loading="lazy"><figcaption>${esc(L(m.cap))}</figcaption></figure>`).join('')}</div>`:''}
+      </div>
+      <div>${p.tech.map(x=>`<span class="tag">${esc(L(x))}</span>`).join('')}${p.link?`<br><a class="code" href="${p.link}">${esc(t.code)} ↗</a>`:''}</div>
+    </article>`).join('');
+  document.getElementById('qs').innerHTML=questions.map(q=>`<li><div><b>${esc(L(q.h))}</b><p>${esc(L(q.p))}</p></div></li>`).join('');
+  document.getElementById('sgrid').innerHTML=skills.map(s=>`
+    <div class="sk"><h3>${esc(L(s.g))}</h3>${s.items.map(([n,v,y])=>`
+      <div class="row"><span>${esc(L(n))}</span><span class="bar"><i style="width:${v}%"></i></span><span class="yr">${esc(L(y))}</span></div>`).join('')}</div>`).join('');
+  document.getElementById('tl').innerHTML=history.map(h=>`
+    <li class="${h.now?'now':''}"><span class="when">${esc(L(h.w))}</span><div><b>${esc(L(h.t))}</b><p>${esc(L(h.d))}</p></div></li>`).join('');
+  const orders=R?{research:1,projects:2,plan:3,skills:4,history:5,about:6}:{about:1,projects:2,research:3,skills:4,history:5};
+  for(const [id,o] of Object.entries(orders))document.getElementById(id).style.order=o;
+  for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',String(b.dataset.v===view));
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',String(b.dataset.l===lang));
+  draw();
+  try{localStorage.setItem('pf-view',view);localStorage.setItem('pf-lang',lang)}catch(e){}
+};
+
+/* signal chain */
+const svg=document.getElementById('chain');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const vert=W<760,n=nodes.length;
+  let pos,bw,bh;
+  if(!vert){const m=40;bw=Math.min(170,(W-2*m)/n-28);bh=78;const step=(W-2*m-bw)/(n-1);pos=nodes.map((_,i)=>({x:m+i*step,y:66}))}
+  else{bw=Math.min(200,W*0.5);bh=64;const step=(H-40-bh)/(n-1);pos=nodes.map((_,i)=>({x:20,y:20+i*step}))}
+  const cx=i=>pos[i].x+bw/2,cy=i=>pos[i].y+bh/2;
+  const path=vert?`M${cx(0)} ${pos[0].y+bh} L${cx(0)} ${pos[n-1].y}`:`M${pos[0].x+bw} ${cy(0)} L${pos[n-1].x} ${cy(0)}`;
+  const gx=vert?cx(0):(pos[2].x+bw+pos[3].x)/2,gy=vert?(pos[2].y+bh+pos[3].y)/2:cy(0);
+  let o=`<path d="${path}" stroke="var(--ink)" stroke-width="2" fill="none"/>`;
+  o+=`<path d="${path}" stroke="var(--rule)" stroke-width="2" stroke-dasharray="2 8" fill="none" transform="${vert?'translate(6 0)':'translate(0 6)'}"/>`;
+  nodes.forEach((d,i)=>{
+    const {x,y}=pos[i];
+    o+=`<rect x="${x+3}" y="${y+4}" width="${bw}" height="${bh}" rx="10" fill="var(--rule)"/>`;
+    o+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>`;
+    o+=`<circle cx="${x+14}" cy="${y+14}" r="3.5" fill="${i===0?'var(--acc)':'var(--ink)'}"/>`;
+    o+=`<text x="${x+bw/2}" y="${y+bh/2-3}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${esc(L(d.t))}</text>`;
+    o+=`<text x="${x+bw/2}" y="${y+bh/2+18}" text-anchor="middle" font-size="13" fill="var(--mute)">${esc(L(d.s))}</text>`;
+    d.p.forEach((p,k)=>{
+      const tx=vert?x+bw+16:x+bw/2,ty=vert?y+bh/2-8+k*20:y+bh+44+k*22;
+      if(!vert&&k===0)o+=`<line x1="${x+bw/2}" y1="${y+bh+4}" x2="${x+bw/2}" y2="${y+bh+26}" stroke="var(--rule)" stroke-width="1.5"/>`;
+      if(vert&&k===0)o+=`<line x1="${x+bw+3}" y1="${y+bh/2}" x2="${x+bw+12}" y2="${y+bh/2}" stroke="var(--rule)" stroke-width="1.5"/>`;
+      o+=`<text x="${tx}" y="${ty+5}" text-anchor="${vert?'start':'middle'}" font-size="14" fill="var(--ink)">${esc(L(p))}</text>`;
+    });
+  });
+  const gs=26;
+  o+=`<g transform="translate(${gx} ${gy})"><path d="M0 ${-gs} L${gs*.85} ${-gs*.55} L${gs*.85} ${gs*.2} Q${gs*.85} ${gs*.8} 0 ${gs*1.05} Q${-gs*.85} ${gs*.8} ${-gs*.85} ${gs*.2} L${-gs*.85} ${-gs*.55} Z" fill="var(--acc)"/><path d="M${-gs*.35} 0 L${-gs*.05} ${gs*.32} L${gs*.4} ${-gs*.3}" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const glx=vert?gx+gs+12:gx,gly=vert?gy+5:34;
+  o+=`<text x="${glx}" y="${gly}" text-anchor="${vert?'start':'middle'}" font-size="14" font-weight="700" fill="var(--acc-ink)">${esc(T[lang].gate)}</text>`;
+  if(!still)o+=`<circle r="5" fill="var(--acc)"><animateMotion dur="4s" repeatCount="indefinite" path="${path}"/></circle>`;
+  svg.innerHTML=o;
+};
+const chainRO=new ResizeObserver(draw);chainRO.observe(svg);
+
+for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{view=b.dataset.v;render()});
+for(const b of document.querySelectorAll('.lang button'))b.addEventListener('click',()=>{lang=b.dataset.l;render()});
+
+try{view=localStorage.getItem('pf-view')||view;lang=localStorage.getItem('pf-lang')||lang}catch(e){}
+const h=location.hash.slice(1);
+if(h){if(h.startsWith('en'))lang='en';else if(h.startsWith('ja'))lang='ja';if(h.includes('research'))view='research';else if(h.includes('career'))view='career'}
+if(!T[lang])lang='ja';if(view!=='research')view='career';
+render();
+}
+</script>
+</body>
+</html>
